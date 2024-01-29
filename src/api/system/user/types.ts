@@ -34,6 +34,7 @@ export interface UserVO extends BaseEntity {
   phonenumber: string;
   gender: string;
   avatar: string;
+  url: string;
   status: string;
   delFlag: string;
   loginIp: string;

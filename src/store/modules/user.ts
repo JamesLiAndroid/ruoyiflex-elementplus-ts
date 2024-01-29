@@ -36,7 +36,7 @@ export const useUserStore = defineStore('user', () => {
     if (res) {
       const data = res.data;
       const user = data.user;
-      const profile = user.avatar == '' || user.avatar == null ? defAva : user.avatar;
+      const profile = user.url == '' || user.url == null ? defAva : user.url;
 
       if (data.roles && data.roles.length > 0) {
         // 验证返回的roles是否是一个非空数组
