@@ -33,8 +33,17 @@ Ruoyi-Flex提供“1+3”端，1个后台端、3个前台端，熟悉js的可使
 ### （6）入门快速
 Ruoyi-Flex已集成各种开源开发框架，扫平了技术障碍，可直接上手干活。使用者只需要设计好数据库表结构，系统能可视化生成前后端本地代码，单表、树表、主子表任你选，10分钟就能开发一个模块，快速入门，开发高效。
 
-## 3、后端项目
-Ruoyi-Flex实行前后端分离仓库，本项目是Element-Plus+TypeScript前端部分，java后端项目是Ruoyi-Flex，后端项目地址: [Ruoyi-Flex](https://gitee.com/dataprince/ruoyi-flex)
+## 3、相关项目
+Ruoyi-Flex实行前后端分离仓库，本项目是Element-Plus+TypeScript前端部分，其它相关项目：
+
+### （1）Ruoyi-Flex
+java后端项目是Ruoyi-Flex，后端项目地址: [Ruoyi-Flex](https://gitee.com/dataprince/ruoyi-flex)
+
+### （2）ruoyiflex-antdesign-vben
+使用antdesign、vben、typescript构建，项目地址: [ruoyiflex-antdesign-vben](https://gitee.com/dataprince/ruoyiflex-antdesign-vben)
+
+### （3）flex-elementplus-ui
+使用elementplus、js构建，项目地址: [flex-elementplus-ui](https://gitee.com/dataprince/flex-elementplus-ui)
 
 ## 4、内置功能
 
