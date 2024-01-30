@@ -7,7 +7,7 @@
             <el-input v-model="queryParams.productName" placeholder="请输入产品名称" clearable style="width: 240px" @keyup.enter="handleQuery" />
           </el-form-item>
           <el-form-item label="产品状态" prop="status">
-            <el-select v-model="queryParams.status" placeholder="请选择产品状态" clearable>
+            <el-select v-model="queryParams.status" placeholder="请选择产品状态" clearable style="width: 240px">
               <el-option
                 v-for="dict in sys_student_status"
                 :key="dict.value"

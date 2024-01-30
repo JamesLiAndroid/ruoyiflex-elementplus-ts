@@ -107,10 +107,10 @@ java后端项目是Ruoyi-Flex，后端项目地址: [Ruoyi-Flex](https://gitee.c
 
 
 #### 克隆项目
-git clone https://gitee.com/dataprince/flex-elementplus-ui.git
+git clone https://gitee.com/dataprince/ruoyiflex-elementplus-ts.git
 
 #### 进入项目目录
-cd flex-elementplus-ui
+cd ruoyiflex-elementplus-ts
 
 #### 安装依赖
 npm install --registry=https://registry.npmmirror.com

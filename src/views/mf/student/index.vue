@@ -7,7 +7,7 @@
             <el-input v-model="queryParams.studentName" placeholder="请输入学生名称" clearable style="width: 240px" @keyup.enter="handleQuery" />
           </el-form-item>
           <el-form-item label="状态" prop="studentStatus">
-            <el-select v-model="queryParams.studentStatus" placeholder="请选择状态" clearable>
+            <el-select v-model="queryParams.studentStatus" placeholder="请选择状态" clearable style="width: 240px">
               <el-option
                 v-for="dict in sys_student_status"
                 :key="dict.value"
@@ -133,7 +133,7 @@
             value-format="YYYY-MM-DD HH:mm:ss"
             placeholder="请选择生日">
           </el-date-picker>
-        </el-form-item>		
+        </el-form-item>
         <el-form-item label="乐观锁" prop="version" v-show="false">
             <el-input v-model="form.version" placeholder="请输入乐观锁" />
         </el-form-item>
