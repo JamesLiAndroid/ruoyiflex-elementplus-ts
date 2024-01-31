@@ -368,7 +368,7 @@ const handleDeleteGoods = () => {
 }
 
 /** 复选框选中数据 */
-const handleGoodsSelectionChange = (selection: goodsVO[]) => {
+const handleGoodsSelectionChange = (selection: GoodsVO[]) => {
     checkedGoods.value = selection.map(item => item.index)
 }
 
