@@ -182,7 +182,7 @@
 
 <script setup name="Customer" lang="ts">
 import { listCustomer, getCustomer, delCustomer, addCustomer, updateCustomer } from '@/api/mf/customer';
-import { CustomerVO, CustomerQuery, CustomerForm } from '@/api/mf/customer/types';
+import { CustomerVO, GoodsVO, CustomerQuery, CustomerForm } from '@/api/mf/customer/types';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const { sys_goods_type, sys_user_gender } = toRefs<any>(proxy?.useDict('sys_goods_type', 'sys_user_gender'));
