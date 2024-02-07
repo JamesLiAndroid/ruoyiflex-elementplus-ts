@@ -1,5 +1,5 @@
 export interface TenantVO extends BaseEntity {
-  tenantId: number | string;
+  tenantId: number;
   username: string;
   contactUserName: string;
   contactPhone: string;

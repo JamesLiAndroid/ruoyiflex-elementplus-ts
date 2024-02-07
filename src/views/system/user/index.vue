@@ -558,7 +558,7 @@ const handleSelectionChange = (selection: UserVO[]) => {
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 
-  var superAdminCheched = false;
+  let superAdminCheched = false;
   for (let id of ids.value) {
     if (id === 1) {
       superAdminCheched = true;
