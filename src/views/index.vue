@@ -5,7 +5,7 @@
         <p align="center">
           <img alt="logo" src="@/assets/images/ruoyi-flex-logo.png">
         </p>
-        <h1 align="center">Ruoyi-Flex V5.0.0</h1>
+        <h1 align="center">Ruoyi-Flex V5.1.0</h1>
         <h2 align="center">Ruoyi-Flex是基于JDK21、Spring Boot V3.2.X+平台 前后端分离的Java快速开发框架</h2>
       </el-col>
     </el-row>
@@ -110,6 +110,19 @@
             </div>
           </template>
           <el-collapse accordion>
+            <el-collapse-item title="V5.1.0 -- 2024-02-08 ruoyiflex-elementplus-ts前端更新">
+              <ol>
+                <li>首次提交ruoyiflex-elementplus-ts</li>
+                <li>修正头像无法显示的问题</li>
+                <li>升级element-plus依赖到V2.5.3</li>
+                <li>代码生成支持:主子表</li>
+                <li>补充完善mybatis的前端演示代码</li>
+                <li>修正无法修改租户的问题</li>
+                <li>导入子表类型视图对象</li>
+                <li>更换默认头像</li>
+                <li>禁止修改、删除默认租户</li>
+              </ol>
+            </el-collapse-item>
             <el-collapse-item title="V5.0.0 -- 2024-01-10">
               <ol>
                 <li>增加“租户套餐管理”、“租户管理”模块</li>
@@ -286,7 +299,7 @@
 </template>
 
 <script setup name="Index" lang="ts">
-const version = ref('5.0.0')
+const version = ref('5.1.0')
 const goTarget = (url: string) => {
   window.open(url, '__blank');
 };
