@@ -5,7 +5,7 @@
         <p align="center">
           <img alt="logo" src="@/assets/images/ruoyi-flex-logo.png">
         </p>
-        <h1 align="center">Ruoyi-Flex V5.1.0</h1>
+        <h1 align="center">Ruoyi-Flex V5.2.0-SNAPSHOT</h1>
         <h2 align="center">Ruoyi-Flex是基于JDK21、Spring Boot V3.2.X+平台 前后端分离的Java快速开发框架</h2>
       </el-col>
     </el-row>
@@ -299,7 +299,7 @@
 </template>
 
 <script setup name="Index" lang="ts">
-const version = ref('5.1.0')
+const version = ref('5.2.0-SNAPSHOT')
 const goTarget = (url: string) => {
   window.open(url, '__blank');
 };
