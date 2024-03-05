@@ -24,6 +24,8 @@ package-lock.json
 yarn.lock
 pnpm-lock.yaml
 
+*开发日志.txt
+
 # 编译生成的文件
 auto-imports.d.ts
 components.d.ts
