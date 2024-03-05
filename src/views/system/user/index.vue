@@ -114,7 +114,7 @@
                              :show-overflow-tooltip="true" />
             <el-table-column v-if="columns[2].visible" key="nickName" label="用户昵称" align="center" prop="nickName"
                              :show-overflow-tooltip="true" />
-            <el-table-column v-if="columns[3].visible" key="deptName" label="部门" align="center" prop="deptName"
+            <el-table-column v-if="columns[3].visible" key="deptName" label="部门" align="center" prop="dept.deptName"
                              :show-overflow-tooltip="true" />
             <el-table-column v-if="columns[4].visible" key="phonenumber" label="手机号码" align="center"
                              prop="phonenumber" width="120" />
