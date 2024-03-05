@@ -69,6 +69,7 @@ declare global {
     /** 乐观锁 */
     version?: number;
     createBy?: any;
+    createDept?: any;
     createTime?: string;
     updateBy?: any;
     updateTime?: any;
