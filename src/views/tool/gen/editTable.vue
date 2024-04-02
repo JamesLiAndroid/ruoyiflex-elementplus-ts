@@ -182,7 +182,7 @@ const close = () => {
   proxy?.$tab.closeOpenPage(obj);
 };
 
-(async () => {
+onActivated(async ()=>{
   const tableId = route.params && (route.params.tableId as string);
   if (tableId) {
     // 获取表详细信息
@@ -194,5 +194,5 @@ const close = () => {
     const response = await getDictOptionselect();
     dictOptions.value = response.data;
   }
-})();
+});
 </script>
