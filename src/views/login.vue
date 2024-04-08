@@ -73,7 +73,7 @@ const userStore = useUserStore();
 const router = useRouter();
 
 const loginForm = ref<LoginData>({
-  tenantId: 0,
+  tenantId: 1,
   username: 'superadmin',
   password: 'admin123',
   rememberMe: false,
