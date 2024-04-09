@@ -2,9 +2,11 @@ import request from '@/utils/request';
 import { AxiosPromise } from 'axios';
 import { LoginData, LoginResult, VerifyCodeResult, TenantInfo } from './types';
 import { UserInfo } from '@/api/system/user/types';
+import { genKeyPair } from '@/api/genKeyPair';
 
 // pc端固定客户端授权id
 const clientId = import.meta.env.VITE_APP_CLIENT_ID;
+const encryptHeader = import.meta.env.VITE_APP_ENCRYPT_HEADER;
 
 /**
  * @param data {LoginData}
@@ -16,14 +18,26 @@ export function login(data: LoginData): AxiosPromise<LoginResult> {
     clientId: data.clientId || clientId,
     grantType: data.grantType || 'password'
   };
-  return request({
-    url: '/auth/login',
-    headers: {
-      isToken: false,
-      isEncrypt: true
-    },
-    method: 'post',
-    data: params
+  return new Promise((resolve, reject) => {
+    genKeyPair((uuid, public_key) => {
+      request({
+        url: '/auth/login',
+        headers: {
+          isToken: false,
+          isEncrypt: true,
+          [encryptHeader]: uuid,
+          publicKey: public_key
+        },
+        method: 'post',
+        data: params
+      })
+        .then((res) => {
+          resolve(res);
+        })
+        .catch((error) => {
+          reject(error);
+        });
+    });
   });
 }
 
@@ -34,14 +48,26 @@ export function register(data: any) {
     clientId: clientId,
     grantType: 'password'
   };
-  return request({
-    url: '/auth/register',
-    headers: {
-      isToken: false,
-      isEncrypt: true
-    },
-    method: 'post',
-    data: params
+  return new Promise((resolve, reject) => {
+    genKeyPair((uuid, public_key) => {
+      request({
+        url: '/auth/register',
+        headers: {
+          isToken: false,
+          isEncrypt: true,
+          [encryptHeader]: uuid,
+          publicKey: public_key
+        },
+        method: 'post',
+        data: params
+      })
+        .then((res) => {
+          resolve(res);
+        })
+        .catch((error) => {
+          reject(error);
+        });
+    });
   });
 }
 

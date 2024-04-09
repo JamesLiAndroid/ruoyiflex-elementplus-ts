@@ -28,6 +28,7 @@
     "crypto-js": "4.2.0",
     "echarts": "5.5.0",
     "element-plus": "2.6.2",
+    "encryptlong": "^3.1.4",
     "file-saver": "2.0.5",
     "fuse.js": "7.0.0",
     "image-conversion": "^2.1.1",
