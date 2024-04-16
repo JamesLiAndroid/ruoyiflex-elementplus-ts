@@ -95,7 +95,6 @@
           <el-radio v-model="infoForm.genType" label="1">自定义路径</el-radio>
         </el-form-item>
       </el-col>
-
       <el-col v-if="infoForm.genType == '1'" :span="24">
         <el-form-item prop="genPath">
           <template #label>
@@ -120,6 +119,14 @@
             </template>
           </el-input>
         </el-form-item>
+      </el-col>
+      <el-col :span="12">
+          <el-form-item label="number" prop="editColumns" class="label-right-align">
+            <template #label>编辑页列数</template>
+            <el-input-number v-model="infoForm.editColumns" class="full-width-input" controls-position="right"
+              :min="1" :max="4" :precision="0" :step="1"></el-input-number>
+
+          </el-form-item>
       </el-col>
     </el-row>
 

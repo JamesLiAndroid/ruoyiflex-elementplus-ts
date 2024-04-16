@@ -25,6 +25,7 @@ export interface TableVO extends BaseEntity {
   parentMenuName?: any;
   tree: boolean;
   crud: boolean;
+  editColumns: number;
 }
 
 export interface TableQuery extends PageQuery {
