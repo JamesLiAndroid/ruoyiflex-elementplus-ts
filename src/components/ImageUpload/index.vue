@@ -97,7 +97,9 @@ watch(
         list = val as OssVO[];
       } else {
         const res = await listByIds(val);
-        list = res.data;
+        //list = res.data;
+        // 处理 val 为字符串的情况，封装成一个 OssVO 对象
+        list = [{ name: val, url: val }];
       }
       // 然后将数组转为对象数组
       fileList.value = list.map((item) => {
