@@ -127,16 +127,12 @@ npm run build:prod
 
 ## 7、Ruoyi-Flex交流群
 
-本软件完全开源，作者很忙，如果您在使用过程中遇到问题，请付点小费（扫码微信支付99元）后申请加入微信群寻求帮助：
+本软件完全开源，作者很忙，如果您在使用过程中遇到问题，请入群相互交流：
 <table>
     <tr>
         <td>1、免费QQ交流群：</td>
         <td>762217712[交流1群]</td>
-    </tr>
-    <tr>
-        <td>2、付费微信VIP群（微信扫码支付99元加好友入群）：</td>
-        <td><img src="https://gitee.com/dataprince/ruoyi-flex/raw/master/image/dataprince.jpg"/></td>
-    </tr>	
+    </tr>   
 </table>
 
 ## 8、开源协议
