@@ -129,3 +129,39 @@ export function getTenantList(): AxiosPromise<TenantInfo> {
     method: 'get'
   });
 }
+
+/**
+ * 首次登录修改密码
+ */
+export function changePassword(data: {
+  oldPassword: string;
+  newPassword: string;
+  confirmPassword: string;
+}): AxiosPromise<LoginResult> {
+  return request({
+    url: '/auth/changePassword',
+    method: 'post',
+    data: data
+  });
+}
+
+/**
+ * 在线用户列表
+ */
+export function getOnlineUserList(params?: any): AxiosPromise<any> {
+  return request({
+    url: '/auth/online',
+    method: 'get',
+    params: params
+  });
+}
+
+/**
+ * 强制用户下线
+ */
+export function forceLogout(tokenId: string): AxiosPromise<any> {
+  return request({
+    url: `/auth/online/${tokenId}`,
+    method: 'delete'
+  });
+}

@@ -4,6 +4,8 @@ import { login as loginApi, logout as logoutApi, getInfo as getUserInfo } from '
 import { LoginData } from '@/api/types';
 import defAva from '@/assets/images/profile.jpg';
 import store from '@/store';
+import router from '@/router';
+import { ElMessage } from 'element-plus';
 
 export const useUserStore = defineStore('user', () => {
   const token = ref(getToken());
@@ -23,6 +25,19 @@ export const useUserStore = defineStore('user', () => {
     const [err, res] = await to(loginApi(userInfo));
     if (res) {
       const data = res.data;
+
+      // ===== 新增：检查是否需要修改密码 =====
+      if (data.require_password_change) {
+        // 保存临时token（用于修改密码）
+        setToken(data.access_token);
+        token.value = data.access_token;
+        ElMessage.warning(data.message || '首次登录，请修改密码');
+        // 跳转到修改密码页面
+        router.push('/changePassword');
+        return Promise.reject('REQUIRE_PASSWORD_CHANGE');
+      }
+      // ===== 首次登录检查结束 =====
+
       setToken(data.access_token);
       token.value = data.access_token;
       return Promise.resolve();

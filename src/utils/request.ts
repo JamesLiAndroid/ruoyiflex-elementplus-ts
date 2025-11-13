@@ -146,6 +146,9 @@ service.interceptors.response.use(
         });
       }
       return Promise.reject('无效的会话，或者会话已过期，请重新登录。');
+    } else if (code === 403) {
+      ElMessage({ message: msg || '无权限访问该资源', type: 'error' });
+      return Promise.reject(new Error(msg || '无权限访问'));
     } else if (code === HttpStatus.SERVER_ERROR) {
       ElMessage({ message: msg, type: 'error' });
       return Promise.reject(new Error(msg));
