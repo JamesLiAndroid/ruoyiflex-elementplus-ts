@@ -25,37 +25,36 @@ export interface CustomerVO extends BaseEntity {
 
 export interface GoodsVO extends BaseEntity {
   /** 列表序号 */
-  index:number;
+  index: number;
   /**
-  * 商品名称
-  */
+   * 商品名称
+   */
   name: string;
 
   /**
-  * 商品重量
-  */
+   * 商品重量
+   */
   weight: number;
 
   /**
-  * 商品价格
-  */
+   * 商品价格
+   */
   price: number;
 
   /**
-  * 商品时间
-  */
+   * 商品时间
+   */
   date: string;
 
   /**
-  * 商品种类
-  */
+   * 商品种类
+   */
   type: string;
 
   /**
-  * 乐观锁
-  */
+   * 乐观锁
+   */
   version: number;
-
 }
 
 export interface CustomerForm {
@@ -93,7 +92,6 @@ export interface CustomerForm {
    * 乐观锁
    */
   version?: number;
-
 }
 
 export interface CustomerQuery extends PageQuery {

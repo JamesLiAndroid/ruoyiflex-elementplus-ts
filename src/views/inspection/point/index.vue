@@ -8,11 +8,11 @@
             <span>部门列表</span>
           </template>
           <el-tree
+            ref="deptTreeRef"
             :data="deptOptions"
             :props="{ label: 'label', children: 'children' }"
             :expand-on-click-node="false"
             :filter-node-method="filterNode"
-            ref="deptTreeRef"
             node-key="id"
             highlight-current
             default-expand-all
@@ -24,8 +24,8 @@
       <!-- 右侧巡检点列表 -->
       <el-col :span="20" :xs="24">
         <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
-          <div class="search" v-show="showSearch">
-            <el-form :model="queryParams" ref="queryFormRef" :inline="true" label-width="80px">
+          <div v-show="showSearch" class="search">
+            <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="80px">
               <el-form-item label="点位编号" prop="pointCode">
                 <el-input v-model="queryParams.pointCode" placeholder="请输入点位编号" clearable style="width: 200px" @keyup.enter="handleQuery" />
               </el-form-item>
@@ -40,12 +40,7 @@
               </el-form-item>
               <el-form-item label="状态" prop="status">
                 <el-select v-model="queryParams.status" placeholder="请选择状态" clearable style="width: 200px">
-                  <el-option
-                    v-for="dict in sys_normal_disable"
-                    :key="dict.value"
-                    :label="dict.label"
-                    :value="dict.value"
-                  ></el-option>
+                  <el-option v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.label" :value="dict.value"></el-option>
                 </el-select>
               </el-form-item>
               <el-form-item>
@@ -57,75 +52,79 @@
         </transition>
 
         <el-card shadow="never">
-      <template #header>
-        <el-row :gutter="10" class="mb8">
-          <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd" v-hasPermi="['inspection:point:add']">新增</el-button>
-          </el-col>
-          <el-col :span="1.5">
-            <el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()" v-hasPermi="['inspection:point:edit']">修改</el-button>
-          </el-col>
-          <el-col :span="1.5">
-            <el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()" v-hasPermi="['inspection:point:remove']">删除</el-button>
-          </el-col>
-          <el-col :span="1.5">
-            <el-button type="success" plain icon="Top" @click="handleImport" v-hasPermi="['inspection:point:import']">导入</el-button>
-          </el-col>
-          <el-col :span="1.5">
-            <el-button type="warning" plain icon="Download" @click="handleExport" v-hasPermi="['inspection:point:export']">导出</el-button>
-          </el-col>
-          <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
-        </el-row>
-      </template>
+          <template #header>
+            <el-row :gutter="10" class="mb8">
+              <el-col :span="1.5">
+                <el-button v-hasPermi="['inspection:point:add']" type="primary" plain icon="Plus" @click="handleAdd">新增</el-button>
+              </el-col>
+              <el-col :span="1.5">
+                <el-button v-hasPermi="['inspection:point:edit']" type="success" plain icon="Edit" :disabled="single" @click="handleUpdate()"
+                  >修改</el-button
+                >
+              </el-col>
+              <el-col :span="1.5">
+                <el-button v-hasPermi="['inspection:point:remove']" type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete()"
+                  >删除</el-button
+                >
+              </el-col>
+              <el-col :span="1.5">
+                <el-button v-hasPermi="['inspection:point:import']" type="success" plain icon="Top" @click="handleImport">导入</el-button>
+              </el-col>
+              <el-col :span="1.5">
+                <el-button v-hasPermi="['inspection:point:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
+              </el-col>
+              <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
+            </el-row>
+          </template>
 
-      <el-table v-loading="loading" :data="pointList" @selection-change="handleSelectionChange">
-        <el-table-column type="selection" width="55" align="center" />
-        <el-table-column label="点位ID" align="center" prop="pointId" v-if="false" />
-        <el-table-column label="点位编号" align="center" prop="pointCode" :show-overflow-tooltip="true" />
-        <el-table-column label="点位名称" align="center" prop="pointName" :show-overflow-tooltip="true" />
-        <el-table-column label="卡ID" align="center" prop="cardId" :show-overflow-tooltip="true" />
-        <el-table-column label="卡编号" align="center" prop="cardCode" :show-overflow-tooltip="true" />
-        <el-table-column label="所属部门" align="center" prop="deptName" :show-overflow-tooltip="true" />
-        <el-table-column label="所在区域" align="center" prop="region" :show-overflow-tooltip="true" />
-        <el-table-column label="安装位置" align="center" prop="location" :show-overflow-tooltip="true" />
-        <el-table-column label="状态" align="center" prop="status">
-          <template #default="scope">
-            <dict-tag :options="sys_normal_disable" :value="scope.row.status"/>
-          </template>
-        </el-table-column>
-        <el-table-column label="创建时间" align="center" prop="createTime" width="180">
-          <template #default="scope">
-            <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d} {h}:{i}:{s}') }}</span>
-          </template>
-        </el-table-column>
-        <el-table-column label="操作" align="center" width="240" class-name="small-padding fixed-width">
-          <template #default="scope">
-            <el-tooltip content="修改" placement="top">
-              <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['inspection:point:edit']"></el-button>
-            </el-tooltip>
-            <el-tooltip content="删除" placement="top">
-              <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['inspection:point:remove']"></el-button>
-            </el-tooltip>
-            <el-tooltip content="巡查项目" placement="top">
-              <el-button link type="primary" icon="List" @click="handleManageItems(scope.row)" v-hasPermi="['inspection:item:list']"></el-button>
-            </el-tooltip>
-          </template>
-        </el-table-column>
-      </el-table>
+          <el-table v-loading="loading" :data="pointList" @selection-change="handleSelectionChange">
+            <el-table-column type="selection" width="55" align="center" />
+            <el-table-column v-if="false" label="点位ID" align="center" prop="pointId" />
+            <el-table-column label="点位编号" align="center" prop="pointCode" :show-overflow-tooltip="true" />
+            <el-table-column label="点位名称" align="center" prop="pointName" :show-overflow-tooltip="true" />
+            <el-table-column label="卡ID" align="center" prop="cardId" :show-overflow-tooltip="true" />
+            <el-table-column label="卡编号" align="center" prop="cardCode" :show-overflow-tooltip="true" />
+            <el-table-column label="所属部门" align="center" prop="deptName" :show-overflow-tooltip="true" />
+            <el-table-column label="所在区域" align="center" prop="region" :show-overflow-tooltip="true" />
+            <el-table-column label="安装位置" align="center" prop="location" :show-overflow-tooltip="true" />
+            <el-table-column label="状态" align="center" prop="status">
+              <template #default="scope">
+                <dict-tag :options="sys_normal_disable" :value="scope.row.status" />
+              </template>
+            </el-table-column>
+            <el-table-column label="创建时间" align="center" prop="createTime" width="180">
+              <template #default="scope">
+                <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d} {h}:{i}:{s}') }}</span>
+              </template>
+            </el-table-column>
+            <el-table-column label="操作" align="center" width="240" class-name="small-padding fixed-width">
+              <template #default="scope">
+                <el-tooltip content="修改" placement="top">
+                  <el-button v-hasPermi="['inspection:point:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
+                </el-tooltip>
+                <el-tooltip content="删除" placement="top">
+                  <el-button v-hasPermi="['inspection:point:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)"></el-button>
+                </el-tooltip>
+                <el-tooltip content="巡查项目" placement="top">
+                  <el-button v-hasPermi="['inspection:item:list']" link type="primary" icon="List" @click="handleManageItems(scope.row)"></el-button>
+                </el-tooltip>
+              </template>
+            </el-table-column>
+          </el-table>
 
-      <pagination
-        v-show="total>0"
-        :total="total"
-        v-model:page="queryParams.pageNum"
-        v-model:limit="queryParams.pageSize"
-        @pagination="getList"
-      />
-    </el-card>
+          <pagination
+            v-show="total > 0"
+            v-model:page="queryParams.pageNum"
+            v-model:limit="queryParams.pageSize"
+            :total="total"
+            @pagination="getList"
+          />
+        </el-card>
       </el-col>
     </el-row>
 
     <!-- 添加或修改巡检点位对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="600px" append-to-body>
+    <el-dialog v-model="dialog.visible" :title="dialog.title" width="600px" append-to-body>
       <el-form ref="pointFormRef" :model="form" :rules="rules" label-width="100px">
         <el-row>
           <el-col :span="12">
@@ -179,11 +178,7 @@
           <el-col :span="12">
             <el-form-item label="状态" prop="status">
               <el-radio-group v-model="form.status">
-                <el-radio
-                  v-for="dict in sys_normal_disable"
-                  :key="dict.value"
-                  :label="dict.value"
-                >{{dict.label}}</el-radio>
+                <el-radio v-for="dict in sys_normal_disable" :key="dict.value" :label="dict.value">{{ dict.label }}</el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
@@ -207,7 +202,7 @@
             </el-form-item>
           </el-col>
         </el-row>
-        <el-form-item label="乐观锁版本" prop="version" v-show="false">
+        <el-form-item v-show="false" label="乐观锁版本" prop="version">
           <el-input v-model="form.version" />
         </el-form-item>
       </el-form>
@@ -222,45 +217,39 @@
     <!-- 导入对话框 -->
     <el-dialog v-model="upload.open" :title="upload.title" width="400px" append-to-body>
       <el-upload
-          ref="uploadRef"
-          :limit="1"
-          accept=".xlsx, .xls"
-          :headers="upload.headers"
-          :action="upload.url"
-          :disabled="upload.isUploading"
-          :on-progress="handleFileUploadProgress"
-          :on-success="handleFileSuccess"
-          :on-error="handleFileError"
-          :auto-upload="false"
-          drag
+        ref="uploadRef"
+        :limit="1"
+        accept=".xlsx, .xls"
+        :headers="upload.headers"
+        :action="upload.url"
+        :disabled="upload.isUploading"
+        :on-progress="handleFileUploadProgress"
+        :on-success="handleFileSuccess"
+        :on-error="handleFileError"
+        :auto-upload="false"
+        drag
       >
-          <el-icon class="el-icon--upload">
-              <i-ep-upload-filled />
-          </el-icon>
-          <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
-          <template #tip>
-              <div class="text-center el-upload__tip">
-                  <span>仅允许导入xls、xlsx格式文件。</span>
-                  <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline" @click="importTemplate">下载模板</el-link>
-              </div>
-          </template>
+        <el-icon class="el-icon--upload">
+          <i-ep-upload-filled />
+        </el-icon>
+        <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
+        <template #tip>
+          <div class="text-center el-upload__tip">
+            <span>仅允许导入xls、xlsx格式文件。</span>
+            <el-link type="primary" :underline="false" style="font-size: 12px; vertical-align: baseline" @click="importTemplate">下载模板</el-link>
+          </div>
+        </template>
       </el-upload>
       <template #footer>
-          <div class="dialog-footer">
-              <el-button type="primary" @click="submitFileForm">确 定</el-button>
-              <el-button @click="upload.open = false">取 消</el-button>
-          </div>
+        <div class="dialog-footer">
+          <el-button type="primary" @click="submitFileForm">确 定</el-button>
+          <el-button @click="upload.open = false">取 消</el-button>
+        </div>
       </template>
     </el-dialog>
 
     <!-- 巡查项目管理对话框 -->
-    <el-dialog
-      v-model="itemDialog.visible"
-      :title="itemDialog.title"
-      width="1200px"
-      append-to-body
-      :close-on-click-modal="false"
-    >
+    <el-dialog v-model="itemDialog.visible" :title="itemDialog.title" width="1200px" append-to-body :close-on-click-modal="false">
       <ItemList v-if="itemDialog.visible" :point-id="itemDialog.pointId" />
     </el-dialog>
   </div>
@@ -293,16 +282,16 @@ const uploadRef = ref<ElUploadInstance>();
 
 /** 导入参数 */
 const upload = reactive<ImportOption>({
-    // 是否显示弹出层（导入）
-    open: false,
-    // 弹出层标题（导入）
-    title: '',
-    // 是否禁用上传
-    isUploading: false,
-    // 设置上传的请求头部
-    headers: globalHeaders(),
-    // 上传的地址
-    url: import.meta.env.VITE_APP_BASE_API + '/inspection/point/import'
+  // 是否显示弹出层（导入）
+  open: false,
+  // 弹出层标题（导入）
+  title: '',
+  // 是否禁用上传
+  isUploading: false,
+  // 设置上传的请求头部
+  headers: globalHeaders(),
+  // 上传的地址
+  url: import.meta.env.VITE_APP_BASE_API + '/inspection/point/import'
 });
 
 const dialog = reactive<DialogOption>({
@@ -329,11 +318,11 @@ const initFormData: InspectionPointForm = {
   location: undefined,
   status: '0',
   remark: undefined,
-  version: 0,
+  version: 0
 };
 
 const data = reactive<PageData<InspectionPointForm, InspectionPointQuery>>({
-  form: {...initFormData},
+  form: { ...initFormData },
   queryParams: {
     pageNum: 1,
     pageSize: 10,
@@ -346,23 +335,19 @@ const data = reactive<PageData<InspectionPointForm, InspectionPointQuery>>({
   },
   rules: {
     pointCode: [
-      { required: true, message: "点位编号不能为空", trigger: "blur" },
-      { min: 1, max: 50, message: "点位编号长度必须介于 1 和 50 之间", trigger: "blur" }
+      { required: true, message: '点位编号不能为空', trigger: 'blur' },
+      { min: 1, max: 50, message: '点位编号长度必须介于 1 和 50 之间', trigger: 'blur' }
     ],
     pointName: [
-      { required: true, message: "点位名称不能为空", trigger: "blur" },
-      { min: 1, max: 100, message: "点位名称长度必须介于 1 和 100 之间", trigger: "blur" }
+      { required: true, message: '点位名称不能为空', trigger: 'blur' },
+      { min: 1, max: 100, message: '点位名称长度必须介于 1 和 100 之间', trigger: 'blur' }
     ],
     cardId: [
-      { required: true, message: "卡ID不能为空", trigger: "blur" },
-      { min: 1, max: 50, message: "卡ID长度必须介于 1 和 50 之间", trigger: "blur" }
+      { required: true, message: '卡ID不能为空', trigger: 'blur' },
+      { min: 1, max: 50, message: '卡ID长度必须介于 1 和 50 之间', trigger: 'blur' }
     ],
-    deptId: [
-      { required: true, message: "所属部门不能为空", trigger: "change" }
-    ],
-    status: [
-      { required: true, message: "状态不能为空", trigger: "change" }
-    ]
+    deptId: [{ required: true, message: '所属部门不能为空', trigger: 'change' }],
+    status: [{ required: true, message: '状态不能为空', trigger: 'change' }]
   }
 });
 
@@ -396,7 +381,7 @@ const cancel = () => {
 
 /** 表单重置 */
 const reset = () => {
-  form.value = {...initFormData};
+  form.value = { ...initFormData };
   pointFormRef.value?.resetFields();
 };
 
@@ -414,7 +399,7 @@ const resetQuery = () => {
 
 /** 多选框选中数据 */
 const handleSelectionChange = (selection: InspectionPointVO[]) => {
-  ids.value = selection.map(item => item.pointId);
+  ids.value = selection.map((item) => item.pointId);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
 };
@@ -436,7 +421,7 @@ const handleAdd = () => {
   reset();
   getDeptTree(); // 异步加载部门树，不阻塞对话框打开
   dialog.visible = true;
-  dialog.title = "添加巡检点位";
+  dialog.title = '添加巡检点位';
 };
 
 /** 修改按钮操作 */
@@ -447,7 +432,7 @@ const handleUpdate = async (row?: InspectionPointVO) => {
   const res = await getPoint(_pointId);
   Object.assign(form.value, res.data);
   dialog.visible = true;
-  dialog.title = "修改巡检点位";
+  dialog.title = '修改巡检点位';
 };
 
 /** 提交按钮 */
@@ -456,11 +441,11 @@ const submitForm = () => {
     if (valid) {
       buttonLoading.value = true;
       if (form.value.pointId) {
-        await updatePoint(form.value).finally(() => buttonLoading.value = false);
+        await updatePoint(form.value).finally(() => (buttonLoading.value = false));
       } else {
-        await addPoint(form.value).finally(() => buttonLoading.value = false);
+        await addPoint(form.value).finally(() => (buttonLoading.value = false));
       }
-      proxy?.$modal.msgSuccess(form.value.pointId ? "修改成功" : "新增成功");
+      proxy?.$modal.msgSuccess(form.value.pointId ? '修改成功' : '新增成功');
       dialog.visible = false;
       await getList();
     }
@@ -470,9 +455,9 @@ const submitForm = () => {
 /** 删除按钮操作 */
 const handleDelete = async (row?: InspectionPointVO) => {
   const _pointIds = row?.pointId || ids.value;
-  await proxy?.$modal.confirm('是否确认删除巡检点位编号为"' + _pointIds + '"的数据项？').finally(() => loading.value = false);
+  await proxy?.$modal.confirm('是否确认删除巡检点位编号为"' + _pointIds + '"的数据项？').finally(() => (loading.value = false));
   await delPoint(_pointIds);
-  proxy?.$modal.msgSuccess("删除成功");
+  proxy?.$modal.msgSuccess('删除成功');
   await getList();
 };
 
@@ -485,79 +470,83 @@ const handleManageItems = (row: InspectionPointVO) => {
 
 /** 导出按钮操作 */
 const handleExport = () => {
-  proxy?.download('inspection/point/export', {
-    ...queryParams.value
-  }, `inspection_point_${new Date().getTime()}.xlsx`);
+  proxy?.download(
+    'inspection/point/export',
+    {
+      ...queryParams.value
+    },
+    `inspection_point_${new Date().getTime()}.xlsx`
+  );
 };
 
 /** 导入按钮操作 */
 const handleImport = () => {
-    upload.title = '巡检点位导入';
-    upload.open = true;
+  upload.title = '巡检点位导入';
+  upload.open = true;
 };
 
 /** 下载模板操作 */
 const importTemplate = async () => {
-    try {
-        const response = await downloadTemplate();
-        const blob = new Blob([response as any], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-        const url = window.URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `inspection_point_template_${new Date().getTime()}.xlsx`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        window.URL.revokeObjectURL(url);
-    } catch (error) {
-        proxy?.$modal.msgError('下载模板失败');
-        console.error('下载模板失败:', error);
-    }
+  try {
+    const response = await downloadTemplate();
+    const blob = new Blob([response as any], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `inspection_point_template_${new Date().getTime()}.xlsx`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+  } catch (error) {
+    proxy?.$modal.msgError('下载模板失败');
+    console.error('下载模板失败:', error);
+  }
 };
 
 /** 文件上传中处理 */
 const handleFileUploadProgress = () => {
-    upload.isUploading = true;
+  upload.isUploading = true;
 };
 
 /** 文件上传成功处理 */
 const handleFileSuccess = (response: any, file: UploadFile) => {
-    upload.open = false;
-    upload.isUploading = false;
-    uploadRef.value?.handleRemove(file);
+  upload.open = false;
+  upload.isUploading = false;
+  uploadRef.value?.handleRemove(file);
 
-    // 显示导入结果
-    if (response.code === 200) {
-        proxy?.$modal.msgSuccess(response.msg || '导入成功');
-    } else if (response.code === 601) {
-        // 部分成功，有错误
-        ElMessageBox.alert(
-            `<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>
+  // 显示导入结果
+  if (response.code === 200) {
+    proxy?.$modal.msgSuccess(response.msg || '导入成功');
+  } else if (response.code === 601) {
+    // 部分成功，有错误
+    ElMessageBox.alert(
+      `<div style='overflow: auto;overflow-x: hidden;max-height: 70vh;padding: 10px 20px 0;'>
                 <p>${response.msg}</p>
                 <p>成功：${response.data?.successCount || 0} 条，失败：${response.data?.failureCount || 0} 条</p>
             </div>`,
-            '导入结果',
-            {
-                dangerouslyUseHTMLString: true,
-                confirmButtonText: '确定'
-            }
-        );
-    } else {
-        proxy?.$modal.msgError(response.msg || '导入失败');
-    }
+      '导入结果',
+      {
+        dangerouslyUseHTMLString: true,
+        confirmButtonText: '确定'
+      }
+    );
+  } else {
+    proxy?.$modal.msgError(response.msg || '导入失败');
+  }
 
-    getList();
+  getList();
 };
 
 /** 文件上传失败处理 */
 const handleFileError = () => {
-    upload.isUploading = false;
-    proxy?.$modal.msgError('文件上传失败，请重试');
+  upload.isUploading = false;
+  proxy?.$modal.msgError('文件上传失败，请重试');
 };
 
 /** 提交上传文件 */
 function submitFileForm() {
-    uploadRef.value?.submit();
+  uploadRef.value?.submit();
 }
 
 onMounted(() => {

@@ -133,11 +133,7 @@ export function getTenantList(): AxiosPromise<TenantInfo> {
 /**
  * 首次登录修改密码
  */
-export function changePassword(data: {
-  oldPassword: string;
-  newPassword: string;
-  confirmPassword: string;
-}): AxiosPromise<LoginResult> {
+export function changePassword(data: { oldPassword: string; newPassword: string; confirmPassword: string }): AxiosPromise<LoginResult> {
   return request({
     url: '/auth/changePassword',
     method: 'post',

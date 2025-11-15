@@ -1,4 +1,4 @@
-import { createWebHistory, createRouter, RouteRecordRaw } from 'vue-router';
+import { createWebHashHistory, createRouter, RouteRecordRaw } from 'vue-router';
 /* Layout */
 import Layout from '@/layout/index.vue';
 
@@ -150,6 +150,24 @@ export const dynamicRoutes: RouteRecordRaw[] = [
     ]
   },
   {
+    path: '/inspection/time-slot',
+    component: Layout,
+    hidden: true,
+    permissions: ['inspection:time-slot:list'],
+    children: [
+      {
+        path: 'index',
+        component: () => import('@/views/inspection/config/time-period/slot/index.vue'),
+        name: 'TimePeriodSlot',
+        meta: {
+          title: '时段信息管理',
+          activeMenu: '/inspection/time-period',
+          icon: ''
+        }
+      }
+    ]
+  },
+  {
     path: '/tool/gen-edit',
     component: Layout,
     hidden: true,
@@ -169,7 +187,7 @@ export const dynamicRoutes: RouteRecordRaw[] = [
  * 创建路由
  */
 const router = createRouter({
-  history: createWebHistory(import.meta.env.VITE_APP_CONTEXT_PATH),
+  history: createWebHashHistory(import.meta.env.VITE_APP_CONTEXT_PATH),
   routes: constantRoutes,
   // 刷新时，滚动条位置还原
   scrollBehavior(to, from, savedPosition) {

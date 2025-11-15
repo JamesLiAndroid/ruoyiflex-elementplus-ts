@@ -28,7 +28,6 @@ export interface DemoStudentVO extends BaseEntity {
    * 生日
    */
   studentBirthday: string;
-
 }
 
 export interface DemoStudentForm {
@@ -71,11 +70,9 @@ export interface DemoStudentForm {
    * 乐观锁
    */
   version?: number;
-
 }
 
 export interface DemoStudentQuery extends PageQuery {
-
   /**
    * 学生名称
    */
@@ -91,6 +88,3 @@ export interface DemoStudentQuery extends PageQuery {
    */
   params?: any;
 }
-
-
-

@@ -79,7 +79,7 @@ import { listRole } from '@/api/system/role';
 import { RoleVO, RoleQuery } from '@/api/system/role/types';
 import { VxeTableInstance } from 'vxe-table';
 import useDialog from '@/hooks/useDialog';
-import { parseTime } from "@/utils/ruoyi";
+import { parseTime } from '@/utils/ruoyi';
 
 interface PropType {
   modelValue?: RoleVO[];

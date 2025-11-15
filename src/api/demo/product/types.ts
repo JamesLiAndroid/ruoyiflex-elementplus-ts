@@ -57,7 +57,6 @@ export interface DemoProductForm {
    * 乐观锁
    */
   version?: number;
-
 }
 
 export interface DemoProductQuery {

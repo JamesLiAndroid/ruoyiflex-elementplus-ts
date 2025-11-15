@@ -1,19 +1,14 @@
 <template>
   <div class="p-2">
     <transition :enter-active-class="proxy?.animate.searchAnimate.enter" :leave-active-class="proxy?.animate.searchAnimate.leave">
-      <div class="search" v-show="showSearch">
-        <el-form :model="queryParams" ref="queryFormRef" :inline="true" label-width="68px">
+      <div v-show="showSearch" class="search">
+        <el-form ref="queryFormRef" :model="queryParams" :inline="true" label-width="68px">
           <el-form-item label="产品名称" prop="productName">
             <el-input v-model="queryParams.productName" placeholder="请输入产品名称" clearable style="width: 240px" @keyup.enter="handleQuery" />
           </el-form-item>
           <el-form-item label="产品状态" prop="status">
             <el-select v-model="queryParams.status" placeholder="请选择产品状态" clearable style="width: 240px">
-              <el-option
-                v-for="dict in sys_common_status"
-                :key="dict.value"
-                :label="dict.label"
-                :value="dict.value"
-              />
+              <el-option v-for="dict in sys_common_status" :key="dict.value" :label="dict.label" :value="dict.value" />
             </el-select>
           </el-form-item>
           <el-form-item>
@@ -28,46 +23,46 @@
       <template #header>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
-            <el-button type="primary" plain icon="Plus" @click="handleAdd()" v-hasPermi="['demo:product:add']">新增</el-button>
+            <el-button v-hasPermi="['demo:product:add']" type="primary" plain icon="Plus" @click="handleAdd()">新增</el-button>
           </el-col>
           <el-col :span="1.5">
             <el-button type="info" plain icon="Sort" @click="handleToggleExpandAll">展开/折叠</el-button>
           </el-col>
-          <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
+          <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
         </el-row>
       </template>
       <el-table
+        ref="productTableRef"
         v-loading="loading"
         :data="productList"
         row-key="productId"
         :default-expand-all="isExpandAll"
-        :tree-props="{children: 'children', hasChildren: 'hasChildren'}"
-        ref="productTableRef"
+        :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
       >
         <el-table-column label="产品名称" align="center" prop="productName" />
         <el-table-column label="显示顺序" align="center" prop="orderNum" />
         <el-table-column label="产品状态" align="center" prop="status">
           <template #default="scope">
-            <dict-tag :options="sys_common_status" :value="scope.row.status"/>
+            <dict-tag :options="sys_common_status" :value="scope.row.status" />
           </template>
         </el-table-column>
         <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
           <template #default="scope">
             <el-tooltip content="修改" placement="top">
-              <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['demo:product:edit']" />
+              <el-button v-hasPermi="['demo:product:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)" />
             </el-tooltip>
             <el-tooltip content="新增" placement="top">
-              <el-button link type="primary" icon="Plus" @click="handleAdd(scope.row)" v-hasPermi="['demo:product:add']" />
+              <el-button v-hasPermi="['demo:product:add']" link type="primary" icon="Plus" @click="handleAdd(scope.row)" />
             </el-tooltip>
             <el-tooltip content="删除" placement="top">
-              <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)" v-hasPermi="['demo:product:remove']" />
+              <el-button v-hasPermi="['demo:product:remove']" link type="primary" icon="Delete" @click="handleDelete(scope.row)" />
             </el-tooltip>
           </template>
         </el-table-column>
       </el-table>
     </el-card>
     <!-- 添加或修改产品树对话框 -->
-    <el-dialog :title="dialog.title" v-model="dialog.visible" width="500px" append-to-body>
+    <el-dialog v-model="dialog.visible" :title="dialog.title" width="500px" append-to-body>
       <el-form ref="productFormRef" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="父产品id" prop="parentId">
           <el-tree-select
@@ -87,14 +82,10 @@
         </el-form-item>
         <el-form-item label="产品状态" prop="status">
           <el-radio-group v-model="form.status">
-            <el-radio
-              v-for="dict in sys_common_status"
-              :key="dict.value"
-              :label="dict.value"
-            >{{dict.label}}</el-radio>
+            <el-radio v-for="dict in sys_common_status" :key="dict.value" :label="dict.value">{{ dict.label }}</el-radio>
           </el-radio-group>
         </el-form-item>
-        <el-form-item label="乐观锁" prop="version" v-show="false">
+        <el-form-item v-show="false" label="乐观锁" prop="version">
           <el-input v-model="form.version" placeholder="请输入乐观锁" />
         </el-form-item>
       </el-form>
@@ -109,7 +100,7 @@
 </template>
 
 <script setup name="DemoProduct" lang="ts">
-import { listProduct, getProduct, delProduct, addProduct, updateProduct } from "@/api/demo/product";
+import { listProduct, getProduct, delProduct, addProduct, updateProduct } from '@/api/demo/product';
 import { DemoProductVO, DemoProductQuery, DemoProductForm } from '@/api/demo/product/types';
 
 type ProductOption = {
@@ -131,13 +122,12 @@ const loading = ref(false);
 
 const queryFormRef = ref<ElFormInstance>();
 const productFormRef = ref<ElFormInstance>();
-const productTableRef = ref<ElTableInstance>()
+const productTableRef = ref<ElTableInstance>();
 
 const dialog = reactive<DialogOption>({
   visible: false,
   title: ''
 });
-
 
 const initFormData: DemoProductForm = {
   productId: undefined,
@@ -145,30 +135,21 @@ const initFormData: DemoProductForm = {
   productName: undefined,
   orderNum: undefined,
   status: undefined,
-  version: 0,
+  version: 0
 };
 
 const data = reactive<PageData<DemoProductForm, DemoProductQuery>>({
-  form: {...initFormData},
+  form: { ...initFormData },
   queryParams: {
     productName: undefined,
     status: undefined,
-    params: {
-    }
+    params: {}
   },
   rules: {
-    parentId: [
-      { required: true, message: "父产品id不能为空", trigger: "blur" }
-    ],
-    productName: [
-      { required: true, message: "产品名称不能为空", trigger: "blur" }
-    ],
-    orderNum: [
-      { required: true, message: "显示顺序不能为空", trigger: "blur" }
-    ],
-    status: [
-      { required: true, message: "产品状态不能为空", trigger: "change" }
-    ],
+    parentId: [{ required: true, message: '父产品id不能为空', trigger: 'blur' }],
+    productName: [{ required: true, message: '产品名称不能为空', trigger: 'blur' }],
+    orderNum: [{ required: true, message: '显示顺序不能为空', trigger: 'blur' }],
+    status: [{ required: true, message: '产品状态不能为空', trigger: 'change' }]
   }
 });
 
@@ -202,7 +183,7 @@ const cancel = () => {
 
 // 表单重置
 const reset = () => {
-  form.value = {...initFormData}
+  form.value = { ...initFormData };
   productFormRef.value?.resetFields();
 };
 
@@ -233,15 +214,15 @@ const handleAdd = (row?: DemoProductVO) => {
 /** 展开/折叠操作 */
 const handleToggleExpandAll = () => {
   isExpandAll.value = !isExpandAll.value;
-  toggleExpandAll(productList.value, isExpandAll.value)
+  toggleExpandAll(productList.value, isExpandAll.value);
 };
 
 /** 展开/折叠操作 */
 const toggleExpandAll = (data: DemoProductVO[], status: boolean) => {
   data.forEach((item) => {
-    productTableRef.value?.toggleRowExpansion(item, status)
-    if (item.children && item.children.length > 0) toggleExpandAll(item.children, status)
-  })
+    productTableRef.value?.toggleRowExpansion(item, status);
+    if (item.children && item.children.length > 0) toggleExpandAll(item.children, status);
+  });
 };
 
 /** 修改按钮操作 */
@@ -263,9 +244,9 @@ const submitForm = () => {
     if (valid) {
       buttonLoading.value = true;
       if (form.value.productId) {
-        await updateProduct(form.value).finally(() => buttonLoading.value = false);
+        await updateProduct(form.value).finally(() => (buttonLoading.value = false));
       } else {
-        await addProduct(form.value).finally(() => buttonLoading.value = false);
+        await addProduct(form.value).finally(() => (buttonLoading.value = false));
       }
       proxy?.$modal.msgSuccess('操作成功');
       dialog.visible = false;
@@ -278,7 +259,7 @@ const submitForm = () => {
 const handleDelete = async (row: DemoProductVO) => {
   await proxy?.$modal.confirm('是否确认删除产品树编号为"' + row.productId + '"的数据项？');
   loading.value = true;
-  await delProduct(row.productId).finally(() => loading.value = false);
+  await delProduct(row.productId).finally(() => (loading.value = false));
   await getList();
   proxy?.$modal.msgSuccess('删除成功');
 };

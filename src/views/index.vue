@@ -3,7 +3,7 @@
     <el-row :gutter="20">
       <el-col :sm="24" :lg="24">
         <p align="center">
-          <img alt="logo" src="@/assets/images/ruoyi-flex-logo.png">
+          <img alt="logo" src="@/assets/images/ruoyi-flex-logo.png" />
         </p>
         <h1 align="center">Ruoyi-Flex V5.2.0-SNAPSHOT</h1>
         <h2 align="center">Ruoyi-Flex是基于JDK21、Spring Boot V3.2.X+平台 前后端分离的Java快速开发框架</h2>
@@ -13,7 +13,8 @@
       <el-col :sm="24" :lg="12" style="padding-left: 20px">
         <h3>Ruoyi-Flex后台管理框架</h3>
         <p>
-          Ruoyi-Flex是基于RuoYi-Vue、RuoYi-Vue-Plus进行的扩展，集成MyBatis-Flex、JDK21、SpringBootV3.2.X+、Lombok、Sa-Token、Hutool、SpringBoot Admin、PowerJob、Vue3、element-plus、MinIO等优秀开源软件，准备作为未来5年软件开发的底座。本系统可以用于所有的Web应用程序，如网站管理后台、网站会员中心、CMS、CRM、OA、ERP等等，当然，您也可以对她进行深度定制，以做出更强系统。所有前端后台代码封装过后十分精简易上手，出错概率低。同时支持移动客户端访问。系统会陆续更新一些实用功能。
+          Ruoyi-Flex是基于RuoYi-Vue、RuoYi-Vue-Plus进行的扩展，集成MyBatis-Flex、JDK21、SpringBootV3.2.X+、Lombok、Sa-Token、Hutool、SpringBoot
+          Admin、PowerJob、Vue3、element-plus、MinIO等优秀开源软件，准备作为未来5年软件开发的底座。本系统可以用于所有的Web应用程序，如网站管理后台、网站会员中心、CMS、CRM、OA、ERP等等，当然，您也可以对她进行深度定制，以做出更强系统。所有前端后台代码封装过后十分精简易上手，出错概率低。同时支持移动客户端访问。系统会陆续更新一些实用功能。
         </p>
         <p>
           <b>当前版本:</b> <span>v{{ version }}</span>
@@ -22,14 +23,7 @@
           <el-tag type="danger">&yen;0.00 免费开源</el-tag>
         </p>
         <p>
-          <el-button
-            type="primary"
-            icon="el-icon-cloudy"
-            plain
-            @click="goTarget('https://gitee.com/dataprince/ruoyi-flex')"
-          >访问码云</el-button
-          >
-
+          <el-button type="primary" icon="el-icon-cloudy" plain @click="goTarget('https://gitee.com/dataprince/ruoyi-flex')">访问码云</el-button>
         </p>
       </el-col>
 
@@ -70,41 +64,26 @@
     <el-row :gutter="20">
       <el-col :xs="24" :sm="24" :md="12" :lg="8">
         <el-card class="update-log">
-          <template v-slot:header>
+          <template #header>
             <div class="clearfix">
               <span>联系信息</span>
             </div>
           </template>
           <div class="body">
             <p>
-              <i class="el-icon-s-promotion"></i> 官网：<el-link
-              href="https://gitee.com/dataprince/ruoyi-flex"
-              target="_blank"
-            >https://gitee.com/dataprince/ruoyi-flex</el-link
-            >
+              <i class="el-icon-s-promotion"></i> 官网：<el-link href="https://gitee.com/dataprince/ruoyi-flex" target="_blank"
+                >https://gitee.com/dataprince/ruoyi-flex</el-link
+              >
             </p>
-            <p>
-              <i class="el-icon-user-solid"></i> QQ群：100956531
-            </p>
-            <p>
-              <i class="el-icon-chat-dot-round"></i> 微信：<a
-              href="javascript:;"
-            >数据小王子</a
-            >
-            </p>
-            <p>
-              <i class="el-icon-money"></i> 支付宝：<a
-              href="javascript:;"
-              class="支付宝信息"
-            >数据小王子</a
-            >
-            </p>
+            <p><i class="el-icon-user-solid"></i> QQ群：100956531</p>
+            <p><i class="el-icon-chat-dot-round"></i> 微信：<a href="javascript:;">数据小王子</a></p>
+            <p><i class="el-icon-money"></i> 支付宝：<a href="javascript:;" class="支付宝信息">数据小王子</a></p>
           </div>
         </el-card>
       </el-col>
       <el-col :xs="24" :sm="24" :md="12" :lg="8">
         <el-card class="update-log">
-          <template v-slot:header>
+          <template #header>
             <div class="clearfix">
               <span>更新日志</span>
             </div>
@@ -152,7 +131,7 @@
                 <li>前后端仓库分离</li>
                 <li>修正文件管理两个bug：不显示“上传人”的问题、图片无法预览问题</li>
                 <li>修改数据库名称：由ry-vue修改为ruoyi-flex</li>
-                <li>sys_menu菜单表结构修改、去掉主键自增 </li>
+                <li>sys_menu菜单表结构修改、去掉主键自增</li>
                 <li>重构menu菜单模块，去掉xml中的sql语句</li>
                 <li>代码生成更新：生成的sql文件去掉主键自增</li>
                 <li>代码生成模块数据库表去掉主键自增</li>
@@ -172,30 +151,22 @@
                 <li>新增保姆级开发文档：《Ruoyi-Flex-Guide.docx》</li>
                 <li>新增基础服务类IBaseService及实现</li>
                 <li>升级依赖版本：spring boot升级到V3.1.5，mybatis-flex升级到V1.7.5，sa-token升级到V1.37.0，powerjob升级到V4.3.6</li>
-                <li>数据库表结构取消自增主键，使用雪花算法 </li>
+                <li>数据库表结构取消自增主键，使用雪花算法</li>
                 <li>升级用户导入：加入部门名称</li>
                 <li>数据权限重构，去掉ruoyi-vue的注解写法</li>
                 <li>升级前端，状态管理由vuex切换到pinia</li>
                 <li>添加“文件管理”模块：将文件存储到MinIO、七牛、阿里、腾讯等OSS服务器上。</li>
                 <li>重构“代码生成”模块，支持mybatis-flex，能够生成单表、树表、主子表的代码</li>
                 <li>演示模块添加mybatis、mybatis-flex两种格式代码的单表、树表、主子表三种类型的演示程序</li>
-                <li>同步ruoyi-vue-plus的2023-10-25至2023-11-14的更新
-                  1）update 优化 排除powerjob无用的依赖 减少打包30M体积
-                  2）fix 修复 代码生成 是否必填与数据库不匹配问题
-                  3）update 优化 补全操作日志部门数据
-                  4）update 优化 AddressUtils 兼容linux系统本地ip
-                  5）fix 修复 普通角色编辑使用内置管理员code越权问题
-                  6）update 优化 补全代码生成 columnList 接口参数注解缺失
-                  7）fix 修复 外链带端口出现的异常
+                <li>
+                  同步ruoyi-vue-plus的2023-10-25至2023-11-14的更新 1）update 优化 排除powerjob无用的依赖 减少打包30M体积 2）fix 修复 代码生成
+                  是否必填与数据库不匹配问题 3）update 优化 补全操作日志部门数据 4）update 优化 AddressUtils 兼容linux系统本地ip 5）fix 修复
+                  普通角色编辑使用内置管理员code越权问题 6）update 优化 补全代码生成 columnList 接口参数注解缺失 7）fix 修复 外链带端口出现的异常
                   8）update 优化 更改默认日志等级为info 避免日志过多(按需开启debug)
                 </li>
-                <li>同步RuoYi-Vue的2023-10-24到2023-12-5的更新：
-                  1）update ruoyi-ui/src/permission.js
-                  2）优化数字金额大写转换精度丢失问题
-                  3）修复字典表详情页面搜索bug
-                  4）修复五级路由缓存无效问题
-                  5）优化缓存监控图表支持跟随屏幕大小自适应调整
-                  6）update fastjson2
+                <li>
+                  同步RuoYi-Vue的2023-10-24到2023-12-5的更新： 1）update ruoyi-ui/src/permission.js 2）优化数字金额大写转换精度丢失问题
+                  3）修复字典表详情页面搜索bug 4）修复五级路由缓存无效问题 5）优化缓存监控图表支持跟随屏幕大小自适应调整 6）update fastjson2
                   7）升级oshi到最新版本6.4.8
                 </li>
               </ol>
@@ -279,18 +250,14 @@
       </el-col>
       <el-col :xs="24" :sm="24" :md="12" :lg="8">
         <el-card class="update-log">
-          <div slot="header" class="clearfix">
-            <span>捐赠支持</span>
-          </div>
+          <template #header>
+            <div class="clearfix">
+              <span>捐赠支持</span>
+            </div>
+          </template>
           <div class="body">
-            <img
-              src="@/assets/images/dataprince.jpg"
-              alt="donate"
-              width="330"
-            />
-            <span style="display: inline-block; height: 30px; line-height: 30px"
-            >你可以请作者喝杯咖啡表示鼓励</span
-            >
+            <img src="@/assets/images/dataprince.jpg" alt="donate" width="330" />
+            <span style="display: inline-block; height: 30px; line-height: 30px">你可以请作者喝杯咖啡表示鼓励</span>
           </div>
         </el-card>
       </el-col>
@@ -299,7 +266,7 @@
 </template>
 
 <script setup name="Index" lang="ts">
-const version = ref('5.2.0-SNAPSHOT')
+const version = ref('5.2.0-SNAPSHOT');
 const goTarget = (url: string) => {
   window.open(url, '__blank');
 };

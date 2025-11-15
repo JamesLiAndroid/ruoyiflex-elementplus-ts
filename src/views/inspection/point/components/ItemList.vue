@@ -3,15 +3,7 @@
     <!-- 工具栏 -->
     <el-row :gutter="10" class="mb-2">
       <el-col :span="1.5">
-        <el-button
-          type="primary"
-          plain
-          icon="Plus"
-          @click="handleAdd"
-          v-hasPermi="['inspection:item:add']"
-        >
-          新增巡查项目
-        </el-button>
+        <el-button v-hasPermi="['inspection:item:add']" type="primary" plain icon="Plus" @click="handleAdd"> 新增巡查项目 </el-button>
       </el-col>
     </el-row>
 
@@ -26,41 +18,18 @@
       <el-table-column label="操作描述" prop="description" min-width="150" :show-overflow-tooltip="true" />
       <el-table-column label="操作" width="300" fixed="right" align="center">
         <template #default="{ row, $index }">
-          <el-button
-            link
-            type="primary"
-            icon="Edit"
-            @click="handleEdit(row)"
-            v-hasPermi="['inspection:item:edit']"
-          >
-            编辑
-          </el-button>
-          <el-button
-            link
-            type="danger"
-            icon="Delete"
-            @click="handleDelete(row)"
-            v-hasPermi="['inspection:item:remove']"
-          >
-            删除
-          </el-button>
-          <el-button
-            link
-            type="primary"
-            icon="Top"
-            :disabled="$index === 0"
-            @click="handleMoveUp(row)"
-            v-hasPermi="['inspection:item:edit']"
-          >
+          <el-button v-hasPermi="['inspection:item:edit']" link type="primary" icon="Edit" @click="handleEdit(row)"> 编辑 </el-button>
+          <el-button v-hasPermi="['inspection:item:remove']" link type="danger" icon="Delete" @click="handleDelete(row)"> 删除 </el-button>
+          <el-button v-hasPermi="['inspection:item:edit']" link type="primary" icon="Top" :disabled="$index === 0" @click="handleMoveUp(row)">
             上移
           </el-button>
           <el-button
+            v-hasPermi="['inspection:item:edit']"
             link
             type="primary"
             icon="Bottom"
             :disabled="$index === itemList.length - 1"
             @click="handleMoveDown(row)"
-            v-hasPermi="['inspection:item:edit']"
           >
             下移
           </el-button>
@@ -69,13 +38,7 @@
     </el-table>
 
     <!-- 表单对话框 -->
-    <ItemForm
-      v-if="formVisible"
-      v-model="formVisible"
-      :point-id="pointId"
-      :item-id="currentItemId"
-      @success="loadItemList"
-    />
+    <ItemForm v-if="formVisible" v-model="formVisible" :point-id="pointId" :item-id="currentItemId" @success="loadItemList" />
   </div>
 </template>
 
@@ -126,15 +89,11 @@ const handleEdit = (row: InspectionItemVO) => {
 // 删除
 const handleDelete = async (row: InspectionItemVO) => {
   try {
-    await ElMessageBox.confirm(
-      `确认删除巡查项目"${row.itemName}"吗？`,
-      '提示',
-      {
-        confirmButtonText: '确定',
-        cancelButtonText: '取消',
-        type: 'warning'
-      }
-    );
+    await ElMessageBox.confirm(`确认删除巡查项目"${row.itemName}"吗？`, '提示', {
+      confirmButtonText: '确定',
+      cancelButtonText: '取消',
+      type: 'warning'
+    });
 
     await delItem(row.itemId!);
     ElMessage.success('删除成功');

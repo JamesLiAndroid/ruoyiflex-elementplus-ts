@@ -8,22 +8,10 @@
       </template>
 
       <el-form ref="formRef" :model="form" :rules="rules" label-width="100px" class="change-password-form">
-        <el-alert
-          title="为了您的账户安全，首次登录需要修改密码"
-          type="warning"
-          :closable="false"
-          show-icon
-          style="margin-bottom: 20px"
-        />
+        <el-alert title="为了您的账户安全，首次登录需要修改密码" type="warning" :closable="false" show-icon style="margin-bottom: 20px" />
 
         <el-form-item label="旧密码" prop="oldPassword">
-          <el-input
-            v-model="form.oldPassword"
-            type="password"
-            placeholder="请输入旧密码"
-            show-password
-            clearable
-          />
+          <el-input v-model="form.oldPassword" type="password" placeholder="请输入旧密码" show-password clearable />
         </el-form-item>
 
         <el-form-item label="新密码" prop="newPassword">
@@ -37,12 +25,7 @@
           />
           <div v-if="form.newPassword" class="password-strength">
             <span class="strength-label">密码强度：</span>
-            <el-progress
-              :percentage="passwordStrength"
-              :color="strengthColor"
-              :stroke-width="8"
-              :show-text="false"
-            />
+            <el-progress :percentage="passwordStrength" :color="strengthColor" :stroke-width="8" :show-text="false" />
             <span :style="{ color: strengthColor }" class="strength-text">{{ strengthText }}</span>
           </div>
           <div class="password-rules">
@@ -57,19 +40,11 @@
         </el-form-item>
 
         <el-form-item label="确认密码" prop="confirmPassword">
-          <el-input
-            v-model="form.confirmPassword"
-            type="password"
-            placeholder="请再次输入新密码"
-            show-password
-            clearable
-          />
+          <el-input v-model="form.confirmPassword" type="password" placeholder="请再次输入新密码" show-password clearable />
         </el-form-item>
 
         <el-form-item>
-          <el-button type="primary" :loading="loading" @click="handleSubmit" style="width: 100%">
-            确认修改
-          </el-button>
+          <el-button type="primary" :loading="loading" style="width: 100%" @click="handleSubmit"> 确认修改 </el-button>
         </el-form-item>
       </el-form>
     </el-card>

@@ -9,13 +9,7 @@
     :multiple="multiple"
     style="width: 100%"
   >
-    <el-option
-      v-for="item in dictOptions"
-      :key="item.value"
-      :label="item.label"
-      :value="item.value"
-      :disabled="item.disabled"
-    />
+    <el-option v-for="item in dictOptions" :key="item.value" :label="item.label" :value="item.value" :disabled="item.disabled" />
   </el-select>
 </template>
 
@@ -143,9 +137,12 @@ onMounted(() => {
 });
 
 // 监听dictType变化，重新加载数据
-watch(() => props.dictType, () => {
-  loadDictData();
-});
+watch(
+  () => props.dictType,
+  () => {
+    loadDictData();
+  }
+);
 </script>
 
 <style scoped>
