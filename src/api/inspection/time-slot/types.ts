@@ -1,3 +1,6 @@
+import request from '@/utils/request';
+import { AxiosPromise } from 'axios';
+
 /**
  * 时段信息表单数据
  * 用于新增和修改时段信息
@@ -1500,42 +1503,6 @@ export const getImportIdeality = (): AxiosPromise<string> => {
 export const getImportPerfectness = (): AxiosPromise<string> => {
   return request({
     url: '/inspection/time-slot/import-perfectness',
-    method: 'get'
-  });
-};
-
-/**
- * 获取导入可完美性
- * 获取导入操作的可完美性信息
- * @returns 可完美性信息
- */
-export const getPerfectness = (): AxiosPromise<string> => {
-  return request({
-    url: '/inspection/time-slot/perfectness',
-    method: 'get'
-  });
-};
-
-/**
- * 获取导入可完美性
- * 获取导入操作的可完美性信息
- * @returns 可完美性信息
- */
-export const getImportPerfectibility = (): AxiosPromise<string> => {
-  return request({
-    url: '/inspection/time-slot/import-perfectibility',
-    method: 'get'
-  });
-};
-
-/**
- * 获取导入可完美性
- * 获取导入操作的可完美性信息
- * @returns 可完美性信息
- */
-export const getImportPerfectability = (): AxiosPromise<string> => {
-  return request({
-    url: '/inspection/time-slot/import-perfectability',
     method: 'get'
   });
 };
