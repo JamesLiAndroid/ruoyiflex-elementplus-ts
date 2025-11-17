@@ -73,6 +73,9 @@
               <el-col :span="1.5">
                 <el-button v-hasPermi="['inspection:point:export']" type="warning" plain icon="Download" @click="handleExport">导出</el-button>
               </el-col>
+              <el-col :span="1.5">
+                <el-button v-hasPermi="['inspection:point:qrcode:batch']" type="primary" plain icon="Grid" @click="handleBatchQrcode">批量生成二维码</el-button>
+              </el-col>
               <right-toolbar v-model:showSearch="showSearch" @query-table="getList"></right-toolbar>
             </el-row>
           </template>
@@ -97,7 +100,7 @@
                 <span>{{ parseTime(scope.row.createTime, '{y}-{m}-{d} {h}:{i}:{s}') }}</span>
               </template>
             </el-table-column>
-            <el-table-column label="操作" align="center" width="240" class-name="small-padding fixed-width">
+            <el-table-column label="操作" align="center" width="320" class-name="small-padding fixed-width">
               <template #default="scope">
                 <el-tooltip content="修改" placement="top">
                   <el-button v-hasPermi="['inspection:point:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)"></el-button>
@@ -107,6 +110,9 @@
                 </el-tooltip>
                 <el-tooltip content="巡查项目" placement="top">
                   <el-button v-hasPermi="['inspection:item:list']" link type="primary" icon="List" @click="handleManageItems(scope.row)"></el-button>
+                </el-tooltip>
+                <el-tooltip content="生成二维码" placement="top">
+                  <el-button v-hasPermi="['inspection:point:query']" link type="primary" icon="Grid" @click="handleQrcode(scope.row)"></el-button>
                 </el-tooltip>
               </template>
             </el-table-column>
@@ -252,6 +258,12 @@
     <el-dialog v-model="itemDialog.visible" :title="itemDialog.title" width="1200px" append-to-body :close-on-click-modal="false">
       <ItemList v-if="itemDialog.visible" :point-id="itemDialog.pointId" />
     </el-dialog>
+
+    <!-- 二维码预览对话框 -->
+    <QrcodeDialog v-model="qrcodeDialog.visible" :point="qrcodeDialog.point" />
+
+    <!-- 批量生成二维码对话框 -->
+    <BatchQrcodeDialog v-model="batchQrcodeDialog.visible" />
   </div>
 </template>
 
@@ -261,6 +273,8 @@ import { InspectionPointVO, InspectionPointQuery, InspectionPointForm } from '@/
 import { treeselect as getDeptTreeselect } from '@/api/system/dept';
 import { globalHeaders } from '@/utils/request';
 import ItemList from './components/ItemList.vue';
+import QrcodeDialog from './components/QrcodeDialog.vue';
+import BatchQrcodeDialog from './components/BatchQrcodeDialog.vue';
 
 const { proxy } = getCurrentInstance() as ComponentInternalInstance;
 const { sys_normal_disable } = toRefs<any>(proxy?.useDict('sys_normal_disable'));
@@ -303,6 +317,15 @@ const itemDialog = reactive({
   visible: false,
   title: '',
   pointId: 0
+});
+
+const qrcodeDialog = reactive({
+  visible: false,
+  point: null as InspectionPointVO | null
+});
+
+const batchQrcodeDialog = reactive({
+  visible: false
 });
 
 const initFormData: InspectionPointForm = {
@@ -483,6 +506,17 @@ const handleExport = () => {
 const handleImport = () => {
   upload.title = '巡检点位导入';
   upload.open = true;
+};
+
+/** 生成二维码 */
+const handleQrcode = (row: InspectionPointVO) => {
+  qrcodeDialog.point = row;
+  qrcodeDialog.visible = true;
+};
+
+/** 批量生成二维码 */
+const handleBatchQrcode = () => {
+  batchQrcodeDialog.visible = true;
 };
 
 /** 下载模板操作 */

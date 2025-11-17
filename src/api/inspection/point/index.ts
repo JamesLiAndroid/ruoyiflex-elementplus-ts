@@ -121,3 +121,53 @@ export const exportFailure = (importResult: any) => {
     responseType: 'blob'
   });
 };
+
+/**
+ * 获取单个点位二维码(Base64编码)
+ * @param pointId 点位ID
+ * @returns Promise
+ */
+export const getQrcode = (pointId: string | number) => {
+  return request({
+    url: `/inspection/point/${pointId}/qrcode`,
+    method: 'get'
+  });
+};
+
+/**
+ * 下载单个点位二维码PNG图片
+ * @param pointId 点位ID
+ * @returns Promise
+ */
+export const downloadQrcode = (pointId: string | number) => {
+  return request({
+    url: `/inspection/point/${pointId}/qrcode/download`,
+    method: 'get',
+    responseType: 'blob'
+  });
+};
+
+/**
+ * 批量生成二维码
+ * @param data 批量生成请求
+ * @returns Promise
+ */
+export const batchGenerateQrcode = (data: any) => {
+  return request({
+    url: '/inspection/point/qrcode/batch',
+    method: 'post',
+    data: data
+  });
+};
+
+/**
+ * 查询批量生成进度
+ * @param taskId 任务ID
+ * @returns Promise
+ */
+export const getTaskStatus = (taskId: string) => {
+  return request({
+    url: `/inspection/point/qrcode/batch/${taskId}`,
+    method: 'get'
+  });
+};
