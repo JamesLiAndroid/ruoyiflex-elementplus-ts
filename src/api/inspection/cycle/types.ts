@@ -325,4 +325,165 @@ export interface CycleVO {
    * 执行日期数组（YEARLY、AD_HOC类型）
    */
   dates?: string[];
+
+  /**
+   * 关联的时段定义ID
+   */
+  periodId?: number;
+
+  /**
+   * 时段名称（关联查询）
+   */
+  periodName?: string;
+}
+
+// ============= 预览相关类型定义 =============
+
+/**
+ * 时段信息对象
+ * 用于预览中显示时段的时间范围
+ */
+export interface TimeSlotInfoVO {
+  /**
+   * 时段名称（可选）
+   * 例如：早班、中班、晚班
+   */
+  slotName?: string;
+
+  /**
+   * 时间范围
+   * 格式：HH:mm-HH:mm
+   * 例如：08:00-16:00
+   */
+  timeRange: string;
+
+  /**
+   * 是否跨天
+   * true = 跨天时段（如16:00-02:00）
+   * false = 不跨天
+   */
+  isCrossDay: boolean;
+
+  /**
+   * 排序号
+   */
+  orderNum: number;
+}
+
+/**
+ * 周期预览列表项对象
+ * 表示单次预览执行日期的详细信息
+ */
+export interface PreviewItemVO {
+  /**
+   * 序号
+   */
+  sequence: number;
+
+  /**
+   * 执行日期 (yyyy-MM-dd)
+   */
+  executionDate: string;
+
+  /**
+   * 星期几（中文）
+   * 例如：周一、周二、...、周日
+   */
+  weekday: string;
+
+  /**
+   * 是否周末
+   * true = 周六或周日
+   * false = 工作日
+   */
+  isWeekend: boolean;
+
+  /**
+   * 时段信息列表
+   */
+  timeSlots: TimeSlotInfoVO[];
+}
+
+/**
+ * 周期配置信息
+ */
+export interface CycleInfoVO {
+  /**
+   * 周期ID
+   */
+  cycleId: number;
+
+  /**
+   * 周期名称
+   */
+  cycleName: string;
+
+  /**
+   * 周期类型
+   */
+  cycleType: string;
+
+  /**
+   * 周期类型标签（中文）
+   */
+  cycleTypeLabel?: string;
+
+  /**
+   * 关联时段名称
+   */
+  periodName?: string;
+
+  /**
+   * 生效日期 (yyyy-MM-dd)
+   */
+  effectiveDate?: string;
+
+  /**
+   * 失效日期 (yyyy-MM-dd)
+   */
+  expiryDate?: string;
+
+  /**
+   * 周期配置详情显示文本
+   * 例如：
+   * - 每日：每天执行
+   * - 每周：执行星期：周一、周三、周五
+   * - 每月：执行日期：1日、15日、31日；策略：当月最后一天
+   */
+  configDisplay?: string;
+}
+
+/**
+ * 巡检周期预览响应对象
+ * 用于返回周期预览信息，包括周期配置摘要和预览执行日期列表
+ */
+export interface CyclePreviewVO {
+  /**
+   * 周期配置信息
+   */
+  cycleInfo: CycleInfoVO;
+
+  /**
+   * 预览执行日期列表
+   */
+  previewList: PreviewItemVO[];
+}
+
+/**
+ * 巡检周期预览请求参数对象
+ * 用于接收预览请求的参数
+ */
+export interface CyclePreviewQuery {
+  /**
+   * 预览数量
+   * 默认10次，可选10/20/30/50
+   */
+  previewCount?: number;
+
+  /**
+   * 开始日期（可选）
+   * 格式：yyyy-MM-dd
+   * 如果不指定，则从当前日期或生效日期开始计算
+   */
+  startDate?: string;
 }

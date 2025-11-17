@@ -86,9 +86,10 @@
             <span>{{ parseTime(scope.row.createTime) }}</span>
           </template>
         </el-table-column>
-        <el-table-column label="操作" align="center" width="280" class-name="small-padding fixed-width">
+        <el-table-column label="操作" align="center" width="320" class-name="small-padding fixed-width">
           <template #default="scope">
             <el-button v-hasPermi="['inspection:cycle:query']" link type="primary" icon="View" @click="handleView(scope.row)">详情</el-button>
+            <el-button v-hasPermi="['inspection:cycle:query']" link type="primary" icon="Calendar" @click="handlePreview(scope.row)">预览</el-button>
             <el-button v-hasPermi="['inspection:cycle:edit']" link type="primary" icon="Edit" @click="handleUpdate(scope.row)">修改</el-button>
             <el-button v-hasPermi="['inspection:cycle:edit']" link type="primary" icon="Switch" @click="handleToggleStatus(scope.row)">
               {{ scope.row.isEnabled === 1 ? '禁用' : '启用' }}
@@ -325,6 +326,9 @@
         </el-descriptions>
       </div>
     </el-dialog>
+
+    <!-- 预览对话框 -->
+    <PreviewDialog ref="previewDialogRef" v-model="previewOpen" :cycle-id="currentCycleId" />
   </div>
 </template>
 
@@ -336,6 +340,7 @@ import { useDict } from '@/utils/dict';
 import { parseTime } from '@/utils/ruoyi';
 import { addCycle, updateCycle, deleteCycle, listCycle as fetchCycleList, getCycle, checkCycleNameUnique, toggleCycleStatus } from '@/api/inspection/cycle';
 import type { CycleForm, CycleVO, CycleQuery } from '@/api/inspection/cycle/types';
+import PreviewDialog from './PreviewDialog.vue';
 
 const router = useRouter();
 const { proxy } = getCurrentInstance() as any;
@@ -366,7 +371,14 @@ const total = ref(0);
 // 打开对话框
 const open = ref(false);
 const detailOpen = ref(false);
+const previewOpen = ref(false);
 const title = ref('');
+
+// 当前周期ID（用于预览）
+const currentCycleId = ref<number>();
+
+// 预览对话框引用
+const previewDialogRef = ref();
 
 // 表单数据
 const form = reactive<CycleForm>({
@@ -604,6 +616,16 @@ const handleView = async (row: CycleVO) => {
     } catch (error: any) {
       ElMessage.error(error.message || '获取周期详情失败');
     }
+  }
+};
+
+/**
+ * 预览周期
+ */
+const handlePreview = (row: CycleVO) => {
+  if (row && row.cycleId) {
+    currentCycleId.value = row.cycleId;
+    previewDialogRef.value?.open();
   }
 };
 

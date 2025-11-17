@@ -1,6 +1,6 @@
 import request from '@/utils/request';
 import { AxiosPromise } from 'axios';
-import { CycleVO, CycleForm, CycleQuery, CyclePageQuery } from './types';
+import { CycleVO, CycleForm, CycleQuery, CyclePageQuery, CyclePreviewVO, CyclePreviewQuery } from './types';
 import { TableDataInfo } from '@/utils/ruoyi';
 
 /**
@@ -231,5 +231,20 @@ export const clearCycleCache = (): AxiosPromise<void> => {
   return request({
     url: '/inspection/cycle/clear-cache',
     method: 'delete'
+  });
+};
+
+/**
+ * 预览巡检周期执行日期
+ * 根据周期配置计算未来的执行日期列表
+ * @param cycleId 周期ID
+ * @param previewCount 预览数量（默认10，最大100）
+ * @returns 预览结果（包含周期配置信息和执行日期列表）
+ */
+export const previewCycle = (cycleId: number, previewCount?: number): AxiosPromise<CyclePreviewVO> => {
+  return request({
+    url: `/inspection/cycle/${cycleId}/preview`,
+    method: 'post',
+    params: { previewCount: previewCount || 10 }
   });
 };
