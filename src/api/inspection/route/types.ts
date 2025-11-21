@@ -1,100 +1,89 @@
-/**
- * 巡检路线表单数据
- * 用于新增和修改巡检路线
- */
+// 路线查询参数
+export interface RouteQuery extends PageQuery {
+  routeName?: string
+  routeCode?: string
+  deptId?: number
+  routeCategory?: string
+  isEnabled?: number
+}
+
+// 路线表单
 export interface RouteForm {
-  /**
-   * 路线ID
-   */
-  routeId?: number;
-
-  /**
-   * 路线名称
-   */
-  routeName: string;
-
-  /**
-   * 所属部门ID
-   */
-  deptId: number;
-
-  /**
-   * 路线描述
-   */
-  description?: string;
-
-  /**
-   * 状态
-   */
-  status?: string;
-
-  /**
-   * 版本号（乐观锁）
-   */
-  version?: number;
+  routeId?: number
+  routeName: string
+  routeCode: string
+  deptId: number
+  routeCategory?: string
+  cycleId?: number
+  periodId?: number
+  isEnabled: number
+  remark?: string
+  version?: number
+  points?: RoutePointForm[]
 }
 
-/**
- * 巡检路线查询参数
- */
-export interface RouteQuery {
-  /**
-   * 路线名称（模糊查询）
-   */
-  routeName?: string;
-
-  /**
-   * 部门ID
-   */
-  deptId?: number;
-
-  /**
-   * 状态
-   */
-  status?: string;
+// 路线点位表单
+export interface RoutePointForm {
+  pointId: number
+  orderNum: number
+  isPhotoRequired: boolean
 }
 
-/**
- * 巡检路线列表项
- */
+// 路线VO
 export interface RouteVO {
-  /**
-   * 路线ID
-   */
-  routeId: number;
+  routeId: number
+  routeName: string
+  routeCode: string
+  deptId: number
+  deptName: string
+  routeCategory?: string
+  routeCategoryLabel?: string
+  cycleId?: number
+  cycleName?: string
+  periodId?: number
+  periodName?: string
+  isEnabled: number
+  lockCount: number
+  remark?: string
+  version: number
+  createTime: string
+  updateTime: string
+  points?: RoutePointVO[]
+}
 
-  /**
-   * 路线名称
-   */
-  routeName: string;
+// 路线点位VO
+export interface RoutePointVO {
+  routePointId: number
+  pointId: number
+  pointCode: string
+  pointName: string
+  location: string
+  orderNum: number
+  isPhotoRequired: boolean
+}
 
-  /**
-   * 所属部门ID
-   */
-  deptId: number;
+// 巡检点搜索参数（用于路线配置）
+export interface PointSearchForm extends PageQuery {
+  deptId?: number
+  pointCode?: string
+  pointName?: string
+  cardId?: string
+  cardCode?: string
+  deviceType?: string
+  excludePointIds?: number[]
+}
 
-  /**
-   * 所属部门名称
-   */
-  deptName?: string;
-
-  /**
-   * 路线描述
-   */
-  description?: string;
-
-  /**
-   * 状态
-   */
-  status: string;
-
-  /**
-   * 创建时间
-   */
-  createTime: string;
-
-  /**
-   * 更新时间
-   */
-  updateTime: string;
+// 巡检点搜索结果VO
+export interface PointSearchVO {
+  pointId: number
+  pointCode: string
+  pointName: string
+  cardCode?: string
+  cardId: string
+  cardIdShort?: string
+  deviceType?: string
+  deviceTypeLabel?: string
+  deptId: number
+  deptName?: string
+  isAdded?: boolean
 }
