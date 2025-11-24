@@ -31,6 +31,13 @@
               <el-option v-for="dict in enableOptions" :key="dict.value" :label="dict.label" :value="dict.value" />
             </el-select>
           </el-form-item>
+          <el-form-item label="锁定状态" prop="lockStatus">
+            <el-select v-model="queryParams.lockStatus" placeholder="请选择锁定状态" clearable style="width: 200px">
+              <el-option label="全部" value="" />
+              <el-option label="未锁定" value="0" />
+              <el-option label="已锁定" value="1" />
+            </el-select>
+          </el-form-item>
           <el-form-item>
             <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
             <el-button icon="Refresh" @click="resetQuery">重置</el-button>
@@ -109,6 +116,15 @@
 
     <!-- 路线表单对话框 -->
     <el-dialog :title="dialog.title" v-model="dialog.open" width="600px" append-to-body>
+      <!-- 锁定警告提示 -->
+      <el-alert
+        v-if="routeForm.lockCount > 0"
+        :title="`该路线已生成${routeForm.lockCount}个未完成的巡检任务，部分配置已锁定无法修改`"
+        type="warning"
+        show-icon
+        :closable="false"
+        style="margin-bottom: 20px;"
+      />
       <el-form ref="routeFormRef" :model="routeForm" :rules="routeRules" label-width="100px">
         <el-form-item label="路线名称" prop="routeName">
           <el-input v-model="routeForm.routeName" placeholder="请输入路线名称" />
@@ -133,14 +149,38 @@
           </el-select>
         </el-form-item>
         <el-form-item label="关联周期" prop="cycleId">
-          <el-select v-model="routeForm.cycleId" placeholder="请选择关联周期" clearable style="width: 100%">
-            <el-option v-for="dict in cycleOptions" :key="dict.value" :label="dict.label" :value="dict.value" />
-          </el-select>
+          <el-tooltip
+            :disabled="routeForm.lockCount === 0"
+            content="配置已锁定，无法修改"
+            placement="top"
+          >
+            <el-select
+              v-model="routeForm.cycleId"
+              placeholder="请选择关联周期"
+              clearable
+              style="width: 100%"
+              :disabled="routeForm.lockCount > 0"
+            >
+              <el-option v-for="dict in cycleOptions" :key="dict.value" :label="dict.label" :value="dict.value" />
+            </el-select>
+          </el-tooltip>
         </el-form-item>
         <el-form-item label="关联时段" prop="periodId">
-          <el-select v-model="routeForm.periodId" placeholder="请选择关联时段" clearable style="width: 100%">
-            <el-option v-for="dict in periodOptions" :key="dict.value" :label="dict.label" :value="dict.value" />
-          </el-select>
+          <el-tooltip
+            :disabled="routeForm.lockCount === 0"
+            content="配置已锁定，无法修改"
+            placement="top"
+          >
+            <el-select
+              v-model="routeForm.periodId"
+              placeholder="请选择关联时段"
+              clearable
+              style="width: 100%"
+              :disabled="routeForm.lockCount > 0"
+            >
+              <el-option v-for="dict in periodOptions" :key="dict.value" :label="dict.label" :value="dict.value" />
+            </el-select>
+          </el-tooltip>
         </el-form-item>
         <el-form-item label="是否启用" prop="isEnabled">
           <el-radio-group v-model="routeForm.isEnabled">
@@ -259,7 +299,8 @@ const queryParams = ref({
   routeCode: '',
   deptId: '',
   routeCategory: '',
-  isEnabled: ''
+  isEnabled: '',
+  lockStatus: ''
 })
 
 // 部门选项
@@ -318,7 +359,8 @@ const routeForm = ref({
   periodId: '',
   isEnabled: '1',
   remark: '',
-  version: ''
+  version: '',
+  lockCount: 0
 })
 
 // 表单校验规则
@@ -368,7 +410,8 @@ function resetQuery() {
     routeCode: '',
     deptId: '',
     routeCategory: '',
-    isEnabled: ''
+    isEnabled: '',
+    lockStatus: ''
   }
   handleQuery()
 }
@@ -404,7 +447,8 @@ function handleUpdate(row?: any) {
       periodId: data.periodId,
       isEnabled: String(data.isEnabled),
       remark: data.remark || '',
-      version: data.version
+      version: data.version,
+      lockCount: data.lockCount || 0
     }
     dialog.open = true
     dialog.title = '修改路线'
@@ -466,7 +510,8 @@ function reset() {
     periodId: '',
     isEnabled: '1',
     remark: '',
-    version: ''
+    version: '',
+    lockCount: 0
   }
   // 只有在表单存在时才重置验证状态
   if (proxy.$refs['routeFormRef']) {
